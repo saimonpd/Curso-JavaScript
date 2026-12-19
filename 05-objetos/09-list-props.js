@@ -1,0 +1,28 @@
+const punto = {
+    x: 10,
+    y: 15,
+    // No hace falta llamar a function
+    dibujar(){
+        console.log("Dibujando...")
+    }
+};
+
+delete punto.dibujar;
+if ("dibujar" in punto){
+    punto.dibujar();
+}
+
+// Funcionalidad vieja
+console.log(Object.keys(punto));
+for (let llave of Object.keys(punto)){
+    console.log(llave, punto[llave]);
+}
+
+for (let entry of Object.entries(punto)){
+    console.log(entry);
+}
+
+// Funcionalidad nueva
+for (let llave in punto){
+    console.log(llave, punto[llave]);
+}
